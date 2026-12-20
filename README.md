@@ -19,3 +19,9 @@ With JDK 21 or later and Maven 3.9 installed:
 mvn test package
 java -jar target/base-microservice.jar server config.yml
 ```
+
+## Jenkins and Docker Hub
+
+Configure a Jenkins Pipeline job to use this repository's `Jenkinsfile`. Configure a Linux agent with the Jenkins label `linux`, a Unix-compatible shell, and access to a Docker daemon. Create a Jenkins **Username with password** credential with ID `dockerhub-credentials`, using your Docker Hub username and an access token with permission to push images. Install the Jenkins Credentials Binding plugin if it is not already available.
+
+Each successful build runs the Maven tests inside the Docker build and pushes `charlierocchi/javabuildtest:<build-number>` and `charlierocchi/javabuildtest:latest` to Docker Hub. The Jenkins credential must have push access to that repository. Change `IMAGE_NAME` in the pipeline to use a different repository name.
